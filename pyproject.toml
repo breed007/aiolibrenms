@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools==84.0.0"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "aiolibrenms"
-version = "0.0.4"
+version = "0.0.5"
 description = "Asynchronous library to fetch data from a libreNMS instance."
 authors = [{ name = "mib1185" }]
 readme = "README.md"
-license.text = "Apache-2.0"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = '>=3.11'
 dependencies = ["aiohttp", "mashumaro"]
 classifiers = [
@@ -23,14 +24,31 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
+[dependency-groups]
+dev = [
+    "aiointercept==1.0.0",
+    "black==26.10.1",
+    "mypy==2.4.1",
+    "pre-commit-hooks==6.0.0",
+    "prek==0.5.12",
+    "pylint==4.1.4",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "pytest==9.2.0",
+    "reorder-python-imports==3.19.0",
+    "syrupy==7.0.3",
+]
+
 [project.urls]
 homepage = 'https://github.com/mib1185/aiolibrenms'
 repository = 'https://github.com/mib1185/aiolibrenms'
 
 [tool.setuptools]
-package-data = { "aiolibrenms" = ["py.typed", "*.py", "**/*.py"] }
+package-data = { "aiolibrenms" = ["py.typed"] }
 platforms = ["any"]
-packages = ["aiolibrenms"]
+
+[tool.setuptools.packages.find]
+include = ["aiolibrenms*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

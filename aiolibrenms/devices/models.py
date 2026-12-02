@@ -26,13 +26,9 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
     max_depth: int
     mtu_status: bool
     poller_group: int
-    port_association_mode: int
-    port: int
     snmp_disable: bool
-    snmpver: str
     status_reason: str
     status: bool
-    transport: str
     type: str
 
     # default fields
@@ -70,12 +66,15 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
         default=None, metadata=field_options(alias="override_sysLocation")
     )
     overwrite_ip: str | None = field(default=None)
+    port_association_mode: int | None = field(default=None)
+    port: int | None = field(default=None)
     purpose: str | None = field(default=None)
     retries: str | None = field(default=None)
     serial: str | None = field(default=None)
     snmp_engine_id: str | None = field(
         default=None, metadata=field_options(alias="snmpEngineID")
     )
+    snmpver: str | None = field(default=None)
     sys_contact: str | None = field(
         default=None, metadata=field_options(alias="sysContact")
     )
@@ -87,6 +86,7 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
         default=None, metadata=field_options(alias="sysObjectID")
     )
     timeout: str | None = field(default=None)
+    transport: str | None = field(default=None)
     uptime: int | None = field(default=None)
     version: str | None = field(default=None)
 
